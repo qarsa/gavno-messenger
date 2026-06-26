@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gavno</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <!-- Окно входа -->
+  <div id="login-screen" class="screen active">
+    <div class="login-box">
+      <h1>💩 GAVNO</h1>
+      <input type="text" id="username-input" placeholder="Введите ваше имя" />
+      <button id="login-btn">Войти</button>
+    </div>
+  </div>
+
+  <!-- Главный экран -->
+  <div id="main-screen" class="screen">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile" id="user-profile">
+          <div class="user-avatar-large" id="current-avatar">👤</div>
+          <div>
+            <h2 id="current-user">Пользователь</h2>
+            <div class="status online"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-btn" title="Сменить тему">🌙</button>
+          <button id="settings-btn" class="icon-btn" title="Настройки">⚙️</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="chats">Чаты</button>
+        <button class="tab" data-tab="groups">Группы</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="🔍 Поиск" />
+      </div>
+
+      <!-- Вкладка чатов -->
+      <div id="chats-tab" class="tab-content active">
+        <div id="users-list" class="users-list"></div>
+      </div>
+
+      <!-- Вкладка групп -->
+      <div id="groups-tab" class="tab-content">
+        <button id="create-group-btn" class="create-btn">+ Создать группу</button>
+        <div id="groups-list" class="users-list"></div>
+      </div>
+    </div>
+
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="chat-user-info">
+          <div class="chat-avatar" id="chat-avatar">👤</div>
+          <div>
+            <h3 id="chat-username">Выберите контакт</h3>
+            <span id="chat-status" class="status-text"></span>
+            <span id="typing-indicator" class="typing-indicator hidden">печатает...</span>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button id="voice-call-btn" class="icon-btn" title="Аудио звонок">📞</button>
+          <button id="video-call-btn" class="icon-btn" title="Видео звонок">📹</button>
+          <button id="group-call-btn" class="icon-btn hidden" title="Групповой звонок">👥📞</button>
+        </div>
+      </div>
+
+      <div id="messages-container" class="messages-container">
+        <div class="no-chat">
+          <h2>Выберите чат для начала общения</h2>
+        </div>
+      </div>
+
+      <div class="message-input-area">
+        <button id="emoji-btn" class="icon-btn">😊</button>
+        <input type="text" id="message-input" placeholder="Написать сообщение..." />
+        <button id="send-btn">➤</button>
+      </div>
+
+      <!-- Панель эмодзи -->
+      <div id="emoji-picker" class="emoji-picker hidden">
+        <div class="emoji-grid" id="emoji-grid"></div>
+      </div>
+    </div>
+
+    <!-- Окно звонка -->
+    <div id="call-screen" class="call-screen hidden">
+      <div class="call-content">
+        <video id="local-video" autoplay muted></video>
+        <video id="remote-video" autoplay></video>
+        <div class="call-info">
+          <h2 id="call-username">Звонок...</h2>
+          <p id="call-status">Соединение...</p>
+          <p id="call-timer" class="call-timer">00:00</p>
+        </div>
+        <div class="call-controls">
+          <button id="mute-btn" class="call-btn" title="Микрофон">🎤</button>
+          <button id="noise-reduction-btn" class="call-btn" title="Шумоподавление">🔇</button>
+          <button id="end-call-btn" class="call-btn end">📵</button>
+          <button id="video-toggle-btn" class="call-btn" title="Видео">📹</button>
+          <div class="volume-control">
+            <span>🔊</span>
+            <input type="range" id="volume-slider" min="0" max="100" value="100" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>⚙️ Настройки</h2>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label>Имя пользователя</label>
+            <input type="text" id="settings-username" />
+          </div>
+          <div class="setting-group">
+            <label>Аватар</label>
+            <div class="avatar-selector">
+              <button class="avatar-option" data-avatar="👤">👤</button>
+              <button class="avatar-option" data-avatar="😀">😀</button>
+              <button class="avatar-option" data-avatar="😎">😎</button>
+              <button class="avatar-option" data-avatar="🤖">🤖</button>
+              <button class="avatar-option" data-avatar="👽">👽</button>
+              <button class="avatar-option" data-avatar="🐱">🐱</button>
+              <button class="avatar-option" data-avatar="🐶">🐶</button>
+              <button class="avatar-option" data-avatar="🦊">🦊</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>Горячая клавиша для микрофона</label>
+            <select id="mic-hotkey">
+              <option value="space">Пробел</option>
+              <option value="ctrl">Ctrl</option>
+              <option value="shift">Shift</option>
+              <option value="alt">Alt</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label>
+              <input type="checkbox" id="noise-reduction-enabled" checked />
+              Включить шумоподавление
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="save-settings-btn" class="primary-btn">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно создания группы -->
+    <div id="create-group-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Создать группу</h2>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label>Название группы</label>
+            <input type="text" id="group-name-input" placeholder="Введите название" />
+          </div>
+          <div class="setting-group">
+            <label>Участники</label>
+            <div id="group-members-list" class="members-list"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="create-group-submit-btn" class="primary-btn">Создать</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications-container"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
